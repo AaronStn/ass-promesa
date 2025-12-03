@@ -1,6 +1,12 @@
 // Funciones de utilidad para autenticación
 export const validateCredentials = (username, password) => {
-  return username === 'usuario' && password === 'usuario';
+  if (username === 'admin' && password === 'admin') {
+    return { username, name: 'Administrador', role: 'Administrador' };
+  }
+  if (username === 'usuario' && password === 'usuario') {
+    return { username, name: 'Usuario', role: 'Usuario' };
+  }
+  return null;
 };
 
 export const storeUser = (user) => {

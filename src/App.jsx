@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import { motion } from 'framer-motion';
 import { Moon, Sun, Loader } from 'lucide-react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { LocaleProvider } from './contexts/LocaleContext';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -112,10 +113,57 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
+    const saved = localStorage.getItem('appSettings');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed.darkMode === 'boolean') {
+          setDarkMode(parsed.darkMode);
+        } else if (parsed.theme) {
+          setDarkMode(parsed.theme !== 'light');
+        }
+      } catch {}
+    }
+  }, []);
+
+  useEffect(() => {
+    const applyFromDom = () => {
+      const isLight = document.documentElement.classList.contains('light');
+      setDarkMode(!isLight);
+    };
+    const onStorage = (e) => {
+      if (e.key === 'appSettings') {
+        try {
+          const parsed = e.newValue ? JSON.parse(e.newValue) : null;
+          if (parsed && typeof parsed.darkMode === 'boolean') {
+            setDarkMode(parsed.darkMode);
+          } else if (parsed && parsed.theme) {
+            setDarkMode(parsed.theme !== 'light');
+          } else {
+            applyFromDom();
+          }
+        } catch {
+          applyFromDom();
+        }
+      }
+    };
+    const onThemeChanged = () => applyFromDom();
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('app:themeChanged', onThemeChanged);
+    applyFromDom();
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('app:themeChanged', onThemeChanged);
+    };
+  }, []);
+
+  useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
     } else {
       document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
     }
   }, [darkMode]);
 
@@ -143,7 +191,9 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-navy-900 via-charcoal-900 to-charcoal-900 text-slate-100">
+    <div className={darkMode 
+      ? "min-h-screen bg-gradient-to-br from-navy-900 via-charcoal-900 to-charcoal-900 text-slate-100"
+      : "min-h-screen bg-gradient-custom text-slate-900"}>
       <Routes>
         {/* Ruta pública con header */}
         <Route path="/" element={
@@ -176,28 +226,54 @@ function AppContent() {
         } />
       </Routes>
       
-      {/* Dark Mode Toggle - solo en rutas públicas */}
-      {!isAuthenticated && (
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={() => setDarkMode(!darkMode)}
-          className="fixed top-6 right-6 z-50 p-3 bg-slate-800 rounded-full shadow-lg hover:bg-slate-700 transition-colors"
-        >
-          {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-        </motion.button>
-      )}
+      {/* Botón flotante de modo oscuro/claro */}
+      <motion.button
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
+        onClick={() => {
+          const next = !darkMode;
+          setDarkMode(next);
+          if (next) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          }
+          const saved = localStorage.getItem('appSettings');
+          let parsed = {};
+          try { parsed = saved ? JSON.parse(saved) : {}; } catch {}
+          parsed.darkMode = next;
+          parsed.theme = next ? 'dark' : 'light';
+          localStorage.setItem('appSettings', JSON.stringify(parsed));
+          const event = new Event('app:themeChanged');
+          window.dispatchEvent(event);
+        }}
+        aria-label="Cambiar tema"
+        className={
+          `fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full ` +
+          `shadow-2xl ring-1 ring-white/20 backdrop-blur-md ` +
+          `${darkMode ? 'bg-slate-900/80 hover:bg-slate-800' : 'bg-white/80 hover:bg-white'} ` +
+          `flex items-center justify-center transition-colors`
+        }
+      >
+        {darkMode 
+          ? <Sun className="w-6 h-6 text-slate-200" />
+          : <Moon className="w-6 h-6 text-slate-700" />}
+      </motion.button>
     </div>
   );
 }
 
 function App() {
   return (
-    <AuthProvider>
-      <Router>
-        <AppContent />
-      </Router>
-    </AuthProvider>
+    <LocaleProvider>
+      <AuthProvider>
+        <Router>
+          <AppContent />
+        </Router>
+      </AuthProvider>
+    </LocaleProvider>
   );
 }
 

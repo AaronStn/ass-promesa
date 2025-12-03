@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MoreVertical, Archive, Trash2, Download } from 'lucide-react';
+import { useLocale } from '../../contexts/LocaleContext';
 
 const ChatList = ({ 
   chats, 
@@ -13,6 +14,7 @@ const ChatList = ({
   onExportChat 
 }) => {
   const [showMenu, setShowMenu] = useState(null);
+  const { t } = useLocale();
 
   const totalUnread = chats.reduce((sum, chat) => sum + chat.unread, 0);
 
@@ -21,7 +23,7 @@ const ChatList = ({
       {/* Header del sidebar */}
       <div className="p-4 border-b border-slate-700/50 bg-slate-800/30">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xl font-semibold text-white">Chats de Clientes</h3>
+          <h3 className="text-xl font-semibold text-white">{t('chats.header')}</h3>
           {totalUnread > 0 && (
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -29,7 +31,7 @@ const ChatList = ({
               onClick={onMarkAllAsRead}
               className="text-blue-400 hover:text-blue-300 text-sm"
             >
-              Marcar todos como leídos
+              {t('chats.mark_all_read')}
             </motion.button>
           )}
         </div>
@@ -39,7 +41,7 @@ const ChatList = ({
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             type="text"
-            placeholder="Buscar chats..."
+            placeholder={t('search.chats')}
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full pl-10 pr-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"

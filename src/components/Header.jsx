@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X, Play, Users, Package, DollarSign, Phone, ChevronDown, LogIn } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useLocale } from '../contexts/LocaleContext';
 import { useNavigate } from 'react-router-dom';
 
 const Header = ({ darkMode, setDarkMode }) => {
@@ -9,6 +10,7 @@ const Header = ({ darkMode, setDarkMode }) => {
   const [scrolled, setScrolled] = useState(false);
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLocale();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,11 +21,11 @@ const Header = ({ darkMode, setDarkMode }) => {
   }, []);
 
   const navItems = [
-    { name: 'Inicio', href: '#hero', icon: Play },
-    { name: 'Servicios', href: '#services', icon: Package },
-    { name: 'Clientes', href: '#testimonials', icon: Users },
-    { name: 'Precios', href: '#pricing', icon: DollarSign },
-    { name: 'Contacto', href: '#contact', icon: Phone },
+    { name: t('nav.home'), href: '#hero', icon: Play },
+    { name: t('nav.services'), href: '#services', icon: Package },
+    { name: t('nav.clients'), href: '#testimonials', icon: Users },
+    { name: t('nav.pricing'), href: '#pricing', icon: DollarSign },
+    { name: t('nav.contact'), href: '#contact', icon: Phone },
   ];
 
   const handleLoginClick = () => {
@@ -85,7 +87,7 @@ const Header = ({ darkMode, setDarkMode }) => {
               className="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-full font-medium transition-all duration-300"
             >
               <LogIn className="w-4 h-4" />
-              <span>{isAuthenticated ? 'Panel' : 'Login'}</span>
+              <span>{isAuthenticated ? t('header.panel') : t('header.login')}</span>
             </motion.button>
             
             <motion.a
@@ -94,7 +96,7 @@ const Header = ({ darkMode, setDarkMode }) => {
               whileTap={{ scale: 0.95 }}
               className="bg-gradient-to-r from-navy-800 to-slate-700 hover:from-navy-700 hover:to-slate-600 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl"
             >
-              Solicitar Demo
+              {t('header.request_demo')}
             </motion.a>
           </div>
 
@@ -135,14 +137,14 @@ const Header = ({ darkMode, setDarkMode }) => {
                 className="flex items-center space-x-3 text-slate-300 hover:text-white transition-colors py-2"
               >
                 <LogIn className="w-5 h-5" />
-                <span>{isAuthenticated ? 'Panel de Control' : 'Iniciar Sesión'}</span>
+                <span>{isAuthenticated ? t('header.panel') : t('header.login')}</span>
               </button>
               <a
                 href="#contact"
                 onClick={() => setIsMenuOpen(false)}
                 className="bg-gradient-to-r from-navy-800 to-slate-700 text-white px-4 py-2 rounded-full font-medium text-center mt-4"
               >
-                Solicitar Demo
+                {t('header.request_demo')}
               </a>
             </div>
           </motion.div>

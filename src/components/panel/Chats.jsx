@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocale } from '../../contexts/LocaleContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   MessageCircle, 
@@ -22,6 +23,7 @@ import {
 } from 'lucide-react';
 
 const Chats = () => {
+  const { t } = useLocale();
   // Datos iniciales
   const [chats, setChats] = useState([
     {
@@ -120,7 +122,7 @@ const Chats = () => {
         return {
           ...chat,
           messages: [...chat.messages, newMsg],
-          lastMessage: selectedImage ? 'Imagen enviada' : newMessage,
+          lastMessage: selectedImage ? t('chats.image_sent') : newMessage,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           unread: chat.unread + 1
         };
@@ -196,11 +198,10 @@ const Chats = () => {
     const chat = chats.find(c => c.id === chatId);
     if (!chat) return;
 
-    const chatText = chat.messages.map(msg => 
-      `[${msg.timestamp}] ${msg.sender === 'user' ? 'Yo' : chat.client}: ${msg.text || 'Imagen'}`
+    const transcript = selectedChat.messages.map((msg) =>
+      `[${msg.timestamp}] ${msg.sender === 'user' ? t('chats.me') : chat.client}: ${msg.text || t('chats.image_label')}`
     ).join('\n');
-
-    const blob = new Blob([chatText], { type: 'text/plain' });
+    const blob = new Blob([transcript], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -248,7 +249,7 @@ const Chats = () => {
         {/* Header del sidebar */}
         <div className="p-4 border-b border-slate-700/50 bg-slate-800/30">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xl font-semibold text-white">Chats de Clientes</h3>
+            <h3 className="text-xl font-semibold text-white">{t('chats.header')}</h3>
             {chats.some(chat => chat.unread > 0) && (
               <motion.button
                 whileHover={{ scale: 1.05 }}
@@ -256,7 +257,7 @@ const Chats = () => {
                 onClick={handleMarkAllAsRead}
                 className="text-blue-400 hover:text-blue-300 text-sm"
               >
-                Marcar todos como leídos
+                {t('chats.mark_all_read')}
               </motion.button>
             )}
           </div>
@@ -266,7 +267,7 @@ const Chats = () => {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"
-              placeholder="Buscar chats..."
+              placeholder={t('search.chats')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -332,7 +333,7 @@ const Chats = () => {
                     <span className={`text-sm font-medium ${
                       chat.connected ? 'text-green-400' : 'text-slate-500'
                     }`}>
-                      {chat.connected ? 'En línea' : 'Desconectado'}
+                      {chat.connected ? t('chats.online') : t('chats.offline')}
                     </span>
                   </div>
                 </div>
@@ -360,8 +361,8 @@ const Chats = () => {
                 <div>
                   <h4 className="text-white font-medium">{selectedChat.client}</h4>
                   <p className="text-slate-400 text-sm">
-                    {selectedChat.connected ? 'En línea' : 'Desconectado'}
-                    {selectedChat.lastSeen !== 'online' && ` • Última vez ${selectedChat.lastSeen}`}
+                    {selectedChat.connected ? t('chats.online') : t('chats.offline')}
+                    {selectedChat.lastSeen !== 'online' && ` • ${t('chats.last_seen_prefix')} ${selectedChat.lastSeen}`}
                   </p>
                 </div>
               </div>
@@ -371,7 +372,7 @@ const Chats = () => {
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
-                  title="Exportar chat"
+                  title={t('chats.menu.export')}
                   onClick={() => handleExportChat(selectedChat.id)}
                 >
                   <Download className="w-4 h-4" />
@@ -380,7 +381,7 @@ const Chats = () => {
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
-                  title="Llamada de voz"
+                  title={t('chats.voice_call')}
                 >
                   <Phone className="w-4 h-4" />
                 </motion.button>
@@ -388,7 +389,7 @@ const Chats = () => {
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
-                  title="Videollamada"
+                  title={t('chats.video_call')}
                 >
                   <Video className="w-4 h-4" />
                 </motion.button>
@@ -420,7 +421,7 @@ const Chats = () => {
                           className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
                         >
                           <Download className="w-4 h-4" />
-                          <span>Exportar chat</span>
+                          <span>{t('chats.menu.export')}</span>
                         </button>
                         <button
                           onClick={() => {
@@ -430,7 +431,7 @@ const Chats = () => {
                           className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
                         >
                           <Pin className="w-4 h-4" />
-                          <span>Fijar chat</span>
+                          <span>{t('chats.menu.pin')}</span>
                         </button>
                         <button
                           onClick={() => {
@@ -440,7 +441,7 @@ const Chats = () => {
                           className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
                         >
                           <Archive className="w-4 h-4" />
-                          <span>Archivar</span>
+                          <span>{t('chats.menu.archive')}</span>
                         </button>
                         <button
                           onClick={() => {
@@ -450,7 +451,7 @@ const Chats = () => {
                           className="w-full px-4 py-2 text-left text-red-400 hover:bg-slate-700 flex items-center space-x-2"
                         >
                           <Ban className="w-4 h-4" />
-                          <span>Bloquear</span>
+                          <span>{t('chats.menu.block')}</span>
                         </button>
                         <button
                           onClick={() => {
@@ -460,7 +461,7 @@ const Chats = () => {
                           className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
                         >
                           <Copy className="w-4 h-4" />
-                          <span>Copiar mensaje</span>
+                          <span>{t('chats.menu.copy')}</span>
                         </button>
                       </motion.div>
                     )}
@@ -489,7 +490,7 @@ const Chats = () => {
                         <div className="space-y-2">
                           <img
                             src={message.image}
-                            alt="Mensaje adjunto"
+                            alt={t('chats.image_label')}
                             className="max-w-xs max-h-48 rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
                             onClick={() => {
                               const newWindow = window.open();
@@ -541,7 +542,7 @@ const Chats = () => {
               <div className="p-2 bg-slate-700 rounded-lg flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <img src={selectedImage} alt="Vista previa" className="w-12 h-12 rounded object-cover" />
-                  <span className="text-sm text-slate-300">Imagen seleccionada</span>
+                  <span className="text-sm text-slate-300">{t('chats.image_selected')}</span>
                 </div>
                 <button
                   onClick={() => setSelectedImage(null)}
@@ -586,7 +587,7 @@ const Chats = () => {
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                    placeholder="Escribe un mensaje..."
+                    placeholder={t('chats.input_placeholder')}
                     className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
@@ -607,7 +608,7 @@ const Chats = () => {
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <MessageCircle className="w-16 h-16 text-slate-500 mx-auto mb-4" />
-              <p className="text-slate-400 text-lg">Selecciona un chat para comenzar</p>
+              <p className="text-slate-400 text-lg">{t('chats.select_prompt')}</p>
             </div>
           </div>
         )}

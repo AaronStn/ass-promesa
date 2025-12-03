@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 body {
   font-family: 'Inter', sans-serif;
@@ -13,6 +13,10 @@ body {
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
+    background-image: linear-gradient(90deg, #60a5fa 0%, #c084fc 100%) !important;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
   }
 }
 
@@ -28,6 +32,97 @@ body {
   .bg-gradient-overlay {
     background: linear-gradient(135deg, rgba(0, 31, 63, 0.9) 0%, rgba(13, 13, 13, 0.9) 100%);
   }
+  .light .bg-gradient-custom {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
+  }
+  .light .bg-gradient-overlay {
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.95) 0%, rgba(226, 232, 240, 0.95) 100%);
+  }
+
+  .light .text-white { color: #0f172a !important; }
+  .light .text-slate-300 { color: #475569 !important; }
+  .light .text-slate-400 { color: #334155 !important; }
+
+  /* Cromado forzado en headings con clases de texto en modo claro */
+  .light h1.text-white,
+  .light h2.text-white,
+  .light h3.text-white,
+  .light h4.text-white,
+  .light h5.text-white,
+  .light h6.text-white,
+  .light h1.text-slate-300,
+  .light h2.text-slate-300,
+  .light h3.text-slate-300,
+  .light h4.text-slate-300,
+  .light h5.text-slate-300,
+  .light h6.text-slate-300,
+  .light h1.text-slate-400,
+  .light h2.text-slate-400,
+  .light h3.text-slate-400,
+  .light h4.text-slate-400,
+  .light h5.text-slate-400,
+  .light h6.text-slate-400 {
+    background-image: linear-gradient(90deg, #60a5fa 0%, #c084fc 100%) !important;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+  }
+
+  .light .bg-slate-800 { background-color: #f0f9ff !important; }
+  .light .bg-slate-800\/30 { background-color: rgba(240,249,255,0.7) !important; }
+  .light .bg-slate-800\/60 { background-color: rgba(240,249,255,0.85) !important; }
+  .light .bg-slate-700 { background-color: #f0f9ff !important; }
+  .light .bg-slate-700\/50 { background-color: rgba(240,249,255,0.9) !important; }
+
+  .light .border-slate-700 { border-color: #cbd5e1 !important; }
+  .light .border-slate-700\/30 { border-color: #e2e8f0 !important; }
+  .light .border-slate-700\/50 { border-color: #cbd5e1 !important; }
+  .light .border-slate-600 { border-color: #cbd5e1 !important; }
+
+  .light .from-slate-800\/60 { --tw-gradient-from: #f8fafc !important; }
+  .light .to-slate-900\/60 { --tw-gradient-to: #e2e8f0 !important; }
+  .light .from-navy-800 { --tw-gradient-from: #e0f2fe !important; }
+  .light .to-slate-700 { --tw-gradient-to: #93c5fd !important; }
+  .light .from-navy-900 { --tw-gradient-from: #e0f2fe !important; }
+  .light .to-charcoal-900 { --tw-gradient-to: #bfdbfe !important; }
+  .light .via-charcoal-900 { --tw-gradient-stops: var(--tw-gradient-from), #eef6ff, var(--tw-gradient-to) !important; }
+
+  .light .bg-charcoal-900\/95 { background-color: rgba(240,249,255,0.85) !important; }
+  .light .bg-charcoal-800 { background-color: #f0f9ff !important; }
+
+  .light input,
+  .light select,
+  .light textarea { background-color: #f0f9ff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+
+  .light .bg-white { background-color: #f0f9ff !important; }
+  .light input::placeholder,
+  .light textarea::placeholder { color: #94a3b8 !important; }
+
+  .light .hover\:bg-slate-700:hover { background-color: #e2e8f0 !important; }
+
+  /* Overrides de gradientes oscuros a variantes claras (combinaciones comunes) */
+  .light .bg-gradient-to-br.from-navy-900.to-charcoal-900 {
+    background-image: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%) !important;
+  }
+  .light .bg-gradient-to-br.from-navy-900.via-charcoal-900.to-charcoal-900 {
+    background-image: linear-gradient(135deg, #e0f2fe 0%, #eef6ff 50%, #bfdbfe 100%) !important;
+  }
+  .light .bg-gradient-to-br.from-slate-800\/60.to-slate-900\/60 {
+    background-image: linear-gradient(135deg, rgba(248,250,252,0.85) 0%, rgba(226,232,240,0.85) 100%) !important;
+  }
+  .light .bg-gradient-to-br.from-slate-800.to-slate-900 {
+    background-image: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+  }
+  .light .bg-gradient-to-br.from-slate-800\/50.to-slate-900\/50 {
+    background-image: linear-gradient(135deg, rgba(248,250,252,0.7) 0%, rgba(226,232,240,0.7) 100%) !important;
+  }
+  .light .bg-gradient-to-br.from-slate-900.via-slate-800.to-slate-900 {
+    background-image: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%) !important;
+  }
+
+  /* Mejora de legibilidad para texto con gradiente en modo claro */
+  .light .from-blue-400 { --tw-gradient-from: #2563eb !important; }
+  .light .to-purple-400 { --tw-gradient-to: #7c3aed !important; }
 }
 
 .scroll-smooth {
@@ -51,3 +146,13 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #003366;
 }
+
+  .light h1,
+  .light h2,
+  .light h3,
+  .light h4,
+  .light h5,
+  .light h6 {
+    background-image: linear-gradient(90deg, #60a5fa 0%, #c084fc 100%) !important;
+    color: transparent !important;
+  }

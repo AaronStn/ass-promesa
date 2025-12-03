@@ -66,6 +66,7 @@ import {
   Pause as PauseIcon,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useLocale } from '../contexts/LocaleContext';
 import { useNavigate } from 'react-router-dom';
 
 // Importar componentes del panel
@@ -84,6 +85,7 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const { logout, user } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLocale();
 
   useEffect(() => {
     // Simulate loading
@@ -104,17 +106,23 @@ const Dashboard = () => {
   };
 
   const sections = [
-    { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
-    { id: 'employees', label: 'Empleados', icon: Users },
-    { id: 'executions', label: 'Ejecuciones', icon: Activity },
-    { id: 'errors', label: 'Errores', icon: AlertTriangle },
-    { id: 'reports', label: 'Reportes', icon: TrendingUp },
-    { id: 'notifications', label: 'Notificaciones', icon: Bell },
-    { id: 'chats', label: 'Chats', icon: MessageCircle },
-    { id: 'calls', label: 'Llamadas', icon: Phone },
-    { id: 'billing', label: 'Facturación', icon: DollarSign },
-    { id: 'settings', label: 'Configuración', icon: Settings }
+    { id: 'dashboard', label: t('sections.dashboard'), icon: BarChart3 },
+    { id: 'chats', label: t('sections.chats'), icon: MessageCircle },
+    { id: 'calls', label: t('sections.calls'), icon: Phone },
+    { id: 'billing', label: t('sections.billing'), icon: DollarSign },
+    { id: 'employees', label: t('sections.employees'), icon: Users },
+    { id: 'executions', label: t('sections.executions'), icon: Activity },
+    { id: 'notifications', label: t('sections.notifications'), icon: Bell },
+    { id: 'reports', label: t('sections.reports'), icon: TrendingUp },
+    { id: 'errors', label: t('sections.errors'), icon: AlertTriangle },
+    { id: 'settings', label: t('sections.settings'), icon: Settings }
   ];
+
+  const allowedIds = user?.role === 'Administrador'
+    ? sections.map(s => s.id)
+    : ['dashboard', 'calls', 'chats', 'executions', 'settings'];
+  const sectionsToShow = sections.filter(s => allowedIds.includes(s.id));
+  const safeActiveSection = allowedIds.includes(activeSection) ? activeSection : 'dashboard';
 
   const renderSection = () => {
     switch (activeSection) {
@@ -139,11 +147,6 @@ const Dashboard = () => {
         transition={{ duration: 0.6 }}
         className="space-y-6"
       >
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Dashboard Principal</h1>
-          <p className="text-slate-400">Resumen general del sistema y actividades recientes</p>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="bg-gradient-overlay rounded-2xl p-6 border border-slate-700/50 backdrop-blur-sm">
             <div className="flex items-center space-x-4">
@@ -151,7 +154,7 @@ const Dashboard = () => {
                 <Activity className="w-6 h-6 text-blue-400" />
               </div>
               <div>
-                <p className="text-slate-400 text-sm">Ejecuciones</p>
+                <p className="text-slate-400 text-sm">{t('dashboard.metric.executions')}</p>
                 <p className="text-2xl font-bold text-white">3,500</p>
               </div>
             </div>
@@ -163,7 +166,7 @@ const Dashboard = () => {
                 <AlertTriangle className="w-6 h-6 text-red-400" />
               </div>
               <div>
-                <p className="text-slate-400 text-sm">Errores</p>
+                <p className="text-slate-400 text-sm">{t('dashboard.metric.errors')}</p>
                 <p className="text-2xl font-bold text-white">12</p>
               </div>
             </div>
@@ -175,7 +178,7 @@ const Dashboard = () => {
                 <Users className="w-6 h-6 text-green-400" />
               </div>
               <div>
-                <p className="text-slate-400 text-sm">Empleados</p>
+                <p className="text-slate-400 text-sm">{t('dashboard.metric.employees')}</p>
                 <p className="text-2xl font-bold text-white">25</p>
               </div>
             </div>
@@ -187,7 +190,7 @@ const Dashboard = () => {
                 <DollarSign className="w-6 h-6 text-purple-400" />
               </div>
               <div>
-                <p className="text-slate-400 text-sm">Ingresos</p>
+                <p className="text-slate-400 text-sm">{t('dashboard.metric.revenue')}</p>
                 <p className="text-2xl font-bold text-white">$15,200</p>
               </div>
             </div>
@@ -196,13 +199,13 @@ const Dashboard = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-gradient-overlay rounded-2xl p-6 border border-slate-700/50 backdrop-blur-sm">
-            <h4 className="text-lg font-medium text-white mb-4">Actividad Reciente</h4>
+            <h4 className="text-lg font-medium text-white mb-4">{t('dashboard.recent_activity')}</h4>
             <div className="space-y-3">
               {[
-                { id: 1, action: 'Nuevo empleado registrado', time: 'Hace 5 min', type: 'info' },
-                { id: 2, action: 'Ejecución exitosa del sistema', time: 'Hace 15 min', type: 'success' },
-                { id: 3, action: 'Error detectado en el módulo de facturación', time: 'Hace 30 min', type: 'warning' },
-                { id: 4, action: 'Factura pagada por Cliente A', time: 'Hace 1 hora', type: 'success' }
+                { id: 1, action: t('dashboard.activity.1.action'), time: t('dashboard.activity.1.time'), type: 'info' },
+                { id: 2, action: t('dashboard.activity.2.action'), time: t('dashboard.activity.2.time'), type: 'success' },
+                { id: 3, action: t('dashboard.activity.3.action'), time: t('dashboard.activity.3.time'), type: 'warning' },
+                { id: 4, action: t('dashboard.activity.4.action'), time: t('dashboard.activity.4.time'), type: 'success' }
               ].map((activity) => (
                 <div key={activity.id} className="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
                   <div>
@@ -214,7 +217,7 @@ const Dashboard = () => {
                     activity.type === 'success' ? 'bg-green-500/20 text-green-400' :
                     'bg-yellow-500/20 text-yellow-400'
                   }`}>
-                    {activity.type}
+                    {t(`dashboard.activity.type.${activity.type}`)}
                   </span>
                 </div>
               ))}
@@ -222,25 +225,25 @@ const Dashboard = () => {
           </div>
 
           <div className="bg-gradient-overlay rounded-2xl p-6 border border-slate-700/50 backdrop-blur-sm">
-            <h4 className="text-lg font-medium text-white mb-4">Próximas Tareas</h4>
+            <h4 className="text-lg font-medium text-white mb-4">{t('dashboard.upcoming_tasks')}</h4>
             <div className="space-y-3">
               {[
-                { id: 1, task: 'Revisión mensual de seguridad', due: 'Mañana', priority: 'alta' },
-                { id: 2, task: 'Actualización de software', due: 'Esta semana', priority: 'media' },
-                { id: 3, task: 'Reunión con clientes', due: 'Hoy', priority: 'alta' },
-                { id: 4, task: 'Backup de datos', due: 'Esta semana', priority: 'baja' }
+                { id: 1, task: t('dashboard.tasks.1.title'), due: t('dashboard.tasks.1.due'), priority: 'high' },
+                { id: 2, task: t('dashboard.tasks.2.title'), due: t('dashboard.tasks.2.due'), priority: 'medium' },
+                { id: 3, task: t('dashboard.tasks.3.title'), due: t('dashboard.tasks.3.due'), priority: 'high' },
+                { id: 4, task: t('dashboard.tasks.4.title'), due: t('dashboard.tasks.4.due'), priority: 'low' }
               ].map((task) => (
                 <div key={task.id} className="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
                   <div>
                     <p className="text-white font-medium">{task.task}</p>
-                    <p className="text-slate-400 text-sm">Vence: {task.due}</p>
+                    <p className="text-slate-400 text-sm">{t('dashboard.tasks.due_prefix')} {task.due}</p>
                   </div>
                   <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                    task.priority === 'alta' ? 'bg-red-500/20 text-red-400' :
-                    task.priority === 'media' ? 'bg-yellow-500/20 text-yellow-400' :
+                    task.priority === 'high' ? 'bg-red-500/20 text-red-400' :
+                    task.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
                     'bg-green-500/20 text-green-400'
                   }`}>
-                    {task.priority}
+                    {t(`dashboard.priority.${task.priority}`)}
                   </span>
                 </div>
               ))}
@@ -276,20 +279,20 @@ const Dashboard = () => {
             </div>
             <div>
               <h2 className="text-white font-semibold">ASS Promesa</h2>
-              <p className="text-slate-400 text-sm">Panel de Control</p>
+              <p className="text-slate-400 text-sm">{t('dashboard.panel')}</p>
             </div>
           </div>
         </div>
 
         <nav className="p-4 space-y-2 overflow-y-auto h-[calc(100vh-200px)]">
-          {sections.map((section) => (
+          {sectionsToShow.map((section) => (
             <motion.button
               key={section.id}
               onClick={() => setActiveSection(section.id)}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
-                activeSection === section.id
+                safeActiveSection === section.id
                   ? 'bg-blue-500/20 text-white border border-blue-500/30' 
                   : 'text-slate-300 hover:bg-slate-800/50 hover:text-white'
               }`}
@@ -315,7 +318,7 @@ const Dashboard = () => {
             className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800/50 hover:text-white transition-all duration-200"
           >
             <LogOut className="w-5 h-5" />
-            <span>Cerrar Sesión</span>
+            <span>{t('logout')}</span>
           </motion.button>
         </div>
       </div>
@@ -329,37 +332,50 @@ const Dashboard = () => {
           className="flex items-center space-x-2 text-slate-400 hover:text-white mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Volver al sitio</span>
+          <span>{t('login.back_to_site')}</span>
         </motion.button>
 
-        <div className="mb-8">
+        <div className={safeActiveSection === 'notifications' || safeActiveSection === 'reports' || safeActiveSection === 'errors' || safeActiveSection === 'settings' ? 'mb-4' : 'mb-8'}>
           <h1 className="text-3xl font-bold text-white mb-2">
-            {activeSection === 'dashboard' && 'Dashboard Principal'}
-            {activeSection === 'employees' && 'Gestión de Empleados'}
-            {activeSection === 'executions' && 'Ejecuciones del Sistema'}
-            {activeSection === 'errors' && 'Errores y Fallos'}
-            {activeSection === 'reports' && 'Reportes Mensuales'}
-            {activeSection === 'notifications' && 'Notificaciones'}
-            {activeSection === 'chats' && 'Chats de Clientes'}
-            {activeSection === 'calls' && 'Llamadas Telefónicas'}
-            {activeSection === 'billing' && 'Facturación'}
-            {activeSection === 'settings' && 'Configuración'}
+            {safeActiveSection === 'dashboard' && t('titles.dashboard')}
+            {safeActiveSection === 'employees' && t('titles.employees')}
+            {safeActiveSection === 'executions' && t('titles.executions')}
+            {safeActiveSection === 'errors' && t('titles.errors')}
+            {safeActiveSection === 'reports' && t('titles.reports')}
+            {safeActiveSection === 'notifications' && t('titles.notifications')}
+            {safeActiveSection === 'chats' && t('titles.chats')}
+            {safeActiveSection === 'calls' && t('titles.calls')}
+            {safeActiveSection === 'billing' && t('titles.billing')}
+            {safeActiveSection === 'settings' && t('titles.settings')}
           </h1>
           <p className="text-slate-400">
-            {activeSection === 'dashboard' && 'Resumen general del sistema y actividades recientes'}
-            {activeSection === 'employees' && 'Administración de empleados del sistema'}
-            {activeSection === 'executions' && 'Estadísticas de ejecución del software'}
-            {activeSection === 'errors' && 'Registro de errores y fallos detectados'}
-            {activeSection === 'reports' && 'Reportes mensuales de desempeño'}
-            {activeSection === 'notifications' && 'Alertas y notificaciones del sistema'}
-            {activeSection === 'chats' && 'Conversaciones con clientes'}
-            {activeSection === 'calls' && 'Registro y gestión de llamadas telefónicas'}
-            {activeSection === 'billing' && 'Gestión de facturas y pagos'}
-            {activeSection === 'settings' && 'Configuración general del panel'}
+            {safeActiveSection === 'dashboard' && t('descriptions.dashboard')}
+            {safeActiveSection === 'employees' && t('descriptions.employees')}
+            {safeActiveSection === 'executions' && t('descriptions.executions')}
+            {safeActiveSection === 'errors' && t('descriptions.errors')}
+            {safeActiveSection === 'reports' && t('descriptions.reports')}
+            {safeActiveSection === 'notifications' && t('descriptions.notifications')}
+            {safeActiveSection === 'chats' && t('descriptions.chats')}
+            {safeActiveSection === 'calls' && t('descriptions.calls')}
+            {safeActiveSection === 'billing' && t('descriptions.billing')}
+            {safeActiveSection === 'settings' && t('descriptions.settings')}
           </p>
         </div>
 
-        {renderSection()}
+        {(() => {
+          switch (safeActiveSection) {
+            case 'employees': return <Employees />;
+            case 'executions': return <Executions />;
+            case 'errors': return <Errors />;
+            case 'reports': return <Reports />;
+            case 'notifications': return <Notifications />;
+            case 'chats': return <Chats />;
+            case 'calls': return <Calls />;
+            case 'billing': return <Billing />;
+            case 'settings': return <SettingsComponent />;
+            default: return <DashboardMain />;
+          }
+        })()}
       </div>
     </div>
   );

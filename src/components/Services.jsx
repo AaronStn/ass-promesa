@@ -1,9 +1,8 @@
 import React from 'react';
+import { useLocale } from '../contexts/LocaleContext';
 import { motion } from 'framer-motion';
 import { 
-  Database, 
   Users, 
-  FileText, 
   Shield, 
   BarChart3, 
   Settings,
@@ -13,77 +12,78 @@ import {
 } from 'lucide-react';
 
 const Services = () => {
+  const { t } = useLocale();
   const services = [
     {
-      title: 'Automatización de Clínicas',
-      description: 'Sistemas completos para la gestión de citas, historiales médicos, facturación y control de inventario.',
+      title: t('services.items.0.title'),
+      description: t('services.items.0.desc'),
       icon: Users,
       color: 'from-blue-500 to-cyan-500',
       features: [
-        'Gestión de turnos y citas',
-        'Historiales médicos digitales',
-        'Facturación electrónica',
-        'Control de inventario'
+        t('services.items.0.features.0'),
+        t('services.items.0.features.1'),
+        t('services.items.0.features.2'),
+        t('services.items.0.features.3')
       ]
     },
     {
-      title: 'Gestión Inteligente de Pymes',
-      description: 'Soluciones integrales para la administración de recursos humanos, finanzas y operaciones.',
+      title: t('services.items.1.title'),
+      description: t('services.items.1.desc'),
       icon: BarChart3,
       color: 'from-purple-500 to-pink-500',
       features: [
-        'ERP personalizado',
-        'Gestión de empleados',
-        'Contabilidad automática',
-        'Reportes inteligentes'
+        t('services.items.1.features.0'),
+        t('services.items.1.features.1'),
+        t('services.items.1.features.2'),
+        t('services.items.1.features.3')
       ]
     },
     {
-      title: 'Integración de Sistemas',
-      description: 'Conectamos tus sistemas existentes para crear una plataforma unificada y eficiente.',
+      title: t('services.items.2.title'),
+      description: t('services.items.2.desc'),
       icon: Settings,
       color: 'from-green-500 to-blue-500',
       features: [
-        'APIs personalizadas',
-        'Sincronización en tiempo real',
-        'Migración de datos',
-        'Soporte técnico'
+        t('services.items.2.features.0'),
+        t('services.items.2.features.1'),
+        t('services.items.2.features.2'),
+        t('services.items.2.features.3')
       ]
     },
     {
-      title: 'Automatización de Procesos',
-      description: 'Workflow automatizados para optimizar tareas repetitivas y mejorar la productividad.',
+      title: t('services.items.3.title'),
+      description: t('services.items.3.desc'),
       icon: Zap,
       color: 'from-orange-500 to-red-500',
       features: [
-        'Flujos de trabajo',
-        'Notificaciones automáticas',
-        'Aprobaciones digitales',
-        'Integración con emails'
+        t('services.items.3.features.0'),
+        t('services.items.3.features.1'),
+        t('services.items.3.features.2'),
+        t('services.items.3.features.3')
       ]
     },
     {
-      title: 'Seguridad y Backup',
-      description: 'Protección integral de tus datos con sistemas de backup y seguridad avanzada.',
+      title: t('services.items.4.title'),
+      description: t('services.items.4.desc'),
       icon: Shield,
       color: 'from-red-500 to-purple-500',
       features: [
-        'Backup automático',
-        'Encriptación de datos',
-        'Monitoreo 24/7',
-        'Recuperación de emergencia'
+        t('services.items.4.features.0'),
+        t('services.items.4.features.1'),
+        t('services.items.4.features.2'),
+        t('services.items.4.features.3')
       ]
     },
     {
-      title: 'Análisis de Datos',
-      description: 'Herramientas de business intelligence para tomar decisiones informadas.',
+      title: t('services.items.5.title'),
+      description: t('services.items.5.desc'),
       icon: TrendingUp,
       color: 'from-indigo-500 to-purple-500',
       features: [
-        'Dashboards personalizados',
-        'Análisis predictivo',
-        'Reportes automatizados',
-        'Visualización de datos'
+        t('services.items.5.features.0'),
+        t('services.items.5.features.1'),
+        t('services.items.5.features.2'),
+        t('services.items.5.features.3')
       ]
     }
   ];
@@ -100,12 +100,11 @@ const Services = () => {
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              Nuestros Servicios
+              {t('services.header.title')}
             </span>
           </h2>
           <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-            Soluciones tecnológicas avanzadas diseñadas específicamente para clínicas y pymes, 
-            con el objetivo de automatizar procesos, mejorar la eficiencia y potenciar tu crecimiento.
+            {t('services.header.desc')}
           </p>
         </motion.div>
 
@@ -147,7 +146,7 @@ const Services = () => {
                   whileTap={{ scale: 0.95 }}
                   className="w-full bg-gradient-to-r from-navy-800 to-slate-700 hover:from-navy-700 hover:to-slate-600 text-white py-3 rounded-xl font-semibold transition-all duration-300"
                 >
-                  Conocer más
+                  {t('services.cta')}
                 </motion.button>
               </div>
             </motion.div>
@@ -162,10 +161,10 @@ const Services = () => {
           className="mt-20 grid md:grid-cols-4 gap-8"
         >
           {[
-            { icon: Clock, title: 'Ahorro de Tiempo', desc: 'Automatización de tareas repetitivas' },
-            { icon: TrendingUp, title: 'Crecimiento', desc: 'Mejora la productividad y eficiencia' },
-            { icon: Shield, title: 'Seguridad', desc: 'Protección de datos y privacidad' },
-            { icon: Zap, title: 'Innovación', desc: 'Tecnología de vanguardia' }
+            { icon: Clock, title: t('services.benefits.0.title'), desc: t('services.benefits.0.desc') },
+            { icon: TrendingUp, title: t('services.benefits.1.title'), desc: t('services.benefits.1.desc') },
+            { icon: Shield, title: t('services.benefits.2.title'), desc: t('services.benefits.2.desc') },
+            { icon: Zap, title: t('services.benefits.3.title'), desc: t('services.benefits.3.desc') }
           ].map((benefit, index) => (
             <motion.div
               key={index}

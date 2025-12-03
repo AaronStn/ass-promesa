@@ -1,9 +1,11 @@
 // src/components/panel/calls/CallsAnalytics.jsx
 import React, { useState } from 'react';
 import { Activity, Phone, Clock, User, TrendingUp, Calendar, Download } from 'lucide-react';
+import { useLocale } from '../../../contexts/LocaleContext';
 
 const CallsAnalytics = ({ calls }) => {
   const [timeRange, setTimeRange] = useState('7d');
+  const { t } = useLocale();
 
   // Calcular métricas
   const totalCalls = calls.length;
@@ -38,21 +40,21 @@ const CallsAnalytics = ({ calls }) => {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-white">Analíticas de Llamadas</h2>
+        <h2 className="text-2xl font-bold text-white">{t('calls.analytics_title') || 'Analíticas de Llamadas'}</h2>
         <div className="flex items-center space-x-4">
           <select
             value={timeRange}
             onChange={(e) => setTimeRange(e.target.value)}
             className="px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
-            <option value="7d">Últimos 7 días</option>
-            <option value="30d">Últimos 30 días</option>
-            <option value="90d">Últimos 90 días</option>
-            <option value="all">Todo</option>
+            <option value="7d">{t('calls.last_7d') || 'Últimos 7 días'}</option>
+            <option value="30d">{t('calls.last_30d') || 'Últimos 30 días'}</option>
+            <option value="90d">{t('calls.last_90d') || 'Últimos 90 días'}</option>
+            <option value="all">{t('calls.all') || 'Todo'}</option>
           </select>
           <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-all flex items-center space-x-2">
             <Download className="w-4 h-4" />
-            <span>Exportar</span>
+            <span>{t('calls.export') || 'Exportar'}</span>
           </button>
         </div>
       </div>
@@ -62,7 +64,7 @@ const CallsAnalytics = ({ calls }) => {
         <div className="bg-slate-800 rounded-xl p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm">Total Llamadas</p>
+              <p className="text-slate-400 text-sm">{t('calls.total') || 'Total Llamadas'}</p>
               <p className="text-3xl font-bold text-white">{totalCalls}</p>
             </div>
             <div className="p-3 bg-blue-600 rounded-lg">
@@ -74,7 +76,7 @@ const CallsAnalytics = ({ calls }) => {
         <div className="bg-slate-800 rounded-xl p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm">Tasa de Éxito</p>
+              <p className="text-slate-400 text-sm">{t('calls.success_rate')}</p>
               <p className="text-3xl font-bold text-green-500">{successRate}%</p>
             </div>
             <div className="p-3 bg-green-600 rounded-lg">
@@ -86,7 +88,7 @@ const CallsAnalytics = ({ calls }) => {
         <div className="bg-slate-800 rounded-xl p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm">Duración Promedio</p>
+              <p className="text-slate-400 text-sm">{t('calls.avg_duration')}</p>
               <p className="text-3xl font-bold text-white">
                 {Math.floor(averageDuration / 60)}:{(averageDuration % 60).toString().padStart(2, '0')}
               </p>
@@ -100,7 +102,7 @@ const CallsAnalytics = ({ calls }) => {
         <div className="bg-slate-800 rounded-xl p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-slate-400 text-sm">Llamadas Atendidas</p>
+              <p className="text-slate-400 text-sm">{t('calls.attended')}</p>
               <p className="text-3xl font-bold text-green-500">{attendedCalls}</p>
             </div>
             <div className="p-3 bg-green-600 rounded-lg">

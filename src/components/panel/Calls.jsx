@@ -2,8 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Phone, 
-  PhoneIncoming, 
-  PhoneOutgoing, 
   Plus, 
   Clock, 
   TrendingUp, 
@@ -21,72 +19,39 @@ import {
   Users,
   CheckCircle,
   XCircle,
-  Circle,
-  Video,
-  Smile,
-  Send,
-  Eye,
-  Edit,
-  Save,
   Tag,
-  Pin,
-  Ban,
-  Copy,
-  Settings,
-  Activity,
-  AlertTriangle,
-  BarChart3,
-  User,
-  LogOut,
-  ArrowLeft,
-  MessageCircle,
-  Paperclip,
-  ChevronLeft,
-  ChevronRight,
-  Star,
-  Archive as ArchiveIcon,
-  Trash2 as Trash2Icon,
-  Download as DownloadIcon,
-  Copy as CopyIcon,
-  Pin as PinIcon,
-  Ban as BanIcon,
-  MoreVertical as MoreVerticalIcon,
-  X as XIcon,
-  CheckCircle as CheckCircleIcon,
-  Search as SearchIcon,
-  Filter as FilterIcon,
-  Phone as PhoneIcon,
-  PhoneIncoming as PhoneIncomingIcon,
-  PhoneOutgoing as PhoneOutgoingIcon,
-  Clock as ClockIcon,
-  TrendingUp as TrendingUpIcon,
-  Users as UsersIcon,
-  Activity as ActivityIcon,
-  AlertTriangle as AlertTriangleIcon,
-  BarChart3 as BarChart3Icon,
-  User as UserIcon,
-  LogOut as LogOutIcon,
-  ArrowLeft as ArrowLeftIcon,
-  MessageCircle as MessageCircleIcon,
-  Send as SendIcon,
-  Paperclip as PaperclipIcon,
-  Video as VideoIcon,
-  Smile as SmileIcon,
-  Eye as EyeIcon,
-  Edit as EditIcon,
-  Save as SaveIcon,
-  Tag as TagIcon,
-  Settings as SettingsIcon,
+  Volume1,
   Volume2 as Volume2Icon,
   VolumeX as VolumeXIcon,
-  Play as PlayIcon,
-  Pause as PauseIcon,
+  Mic,
+  User as UserIcon,
+  Calendar,
+  Clock as ClockIcon,
+  PhoneCall,
+  MessageSquare,
+  PhoneMissed,
+  Circle,
+  Zap,
+  Activity,
+  BarChart3,
+  ChevronRight,
+  ChevronLeft,
+  ArrowLeft,
+  ArrowRight,
+  Signal,
+  AlertTriangle,
+  Star,
+  Mail,
+  FileText,
+  List,
+  Grid
 } from 'lucide-react';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useLocale } from '../../contexts/LocaleContext';
 
 const Calls = () => {
-  // Datos iniciales
-  const [chats, setChats] = useLocalStorage('ass-promesa-calls-v3', [
+  const { t } = useLocale();
+  const initialCalls = [
     {
       id: 1,
       client: 'Clínica Santa Fe',
@@ -105,51 +70,7 @@ const Calls = () => {
       voice: 'Voz A',
       sentiment: 'positivo',
       keywords: ['automatización', 'sistemas', 'clínica'],
-      size: 150000,
-      type: 'entrante',
-      quality: 95,
-      location: 'Buenos Aires',
-      device: 'Desktop',
-      network: 'WiFi',
-      battery: 100,
-      signal: 'Excelente',
-      recording: true,
-      pinned: false,
-      starred: false,
-      priority: 'normal',
-      category: 'soporte',
-      duration_formatted: '3m 0s',
-      date: '2025-01-15',
-      start_time: '10:25 AM',
-      end_time: '10:30 AM',
-      notes: 'Cliente interesado en actualización del sistema',
-      rating: 5,
-      feedback: 'Excelente atención y respuesta rápida',
-      resolution_time: 180,
-      satisfaction: 95,
-      channel: 'teléfono',
-      outcome: 'resuelto',
-      follow_up_needed: false,
-      created_by: 'Agente 1',
-      updated_at: '2025-01-15T10:30:00Z',
-      attachments: [],
-      shared_with: ['Agente 2', 'Supervisor'],
-      permissions: 'read_write',
-      status: 'cerrado',
-      resolution: 'Solucionado satisfactoriamente',
-      next_action: 'Monitorear por 24hs',
-      escalation_level: 0,
-      response_time: 5,
-      first_response_time: 2,
-      resolution_sla_met: true,
-      customer_satisfaction: 95,
-      internal_notes: 'Cliente muy satisfecho con la solución',
-      custom_fields: {
-        priority: 'alta',
-        department: 'soporte_tecnico',
-        product: 'automatizacion_clinica',
-        version: '2.1.0'
-      }
+      size: 150000
     },
     {
       id: 2,
@@ -169,51 +90,7 @@ const Calls = () => {
       voice: 'Voz B',
       sentiment: 'neutral',
       keywords: ['soporte', 'facturación', 'problemas'],
-      size: 120000,
-      type: 'saliente',
-      quality: 88,
-      location: 'Córdoba',
-      device: 'Mobile',
-      network: '4G',
-      battery: 75,
-      signal: 'Buena',
-      recording: true,
-      pinned: false,
-      starred: true,
-      priority: 'alta',
-      category: 'urgente',
-      duration_formatted: '2m 0s',
-      date: '2025-01-15',
-      start_time: '9:10 AM',
-      end_time: '9:15 AM',
-      notes: 'Cliente necesita soporte urgente con facturación',
-      rating: 4,
-      feedback: 'Buena atención pero demoró en resolver',
-      resolution_time: 120,
-      satisfaction: 85,
-      channel: 'teléfono',
-      outcome: 'en_proceso',
-      follow_up_needed: true,
-      created_by: 'Agente 2',
-      updated_at: '2025-01-15T09:15:00Z',
-      attachments: [],
-      shared_with: ['Supervisor'],
-      permissions: 'read_only',
-      status: 'abierto',
-      resolution: '',
-      next_action: 'Contactar en 1 hora',
-      escalation_level: 1,
-      response_time: 15,
-      first_response_time: 10,
-      resolution_sla_met: false,
-      customer_satisfaction: 85,
-      internal_notes: 'Cliente espera solución para hoy',
-      custom_fields: {
-        priority: 'media',
-        department: 'ventas',
-        product: 'erp_pyme',
-        version: '1.8.5'
-      }
+      size: 120000
     },
     {
       id: 3,
@@ -233,866 +110,735 @@ const Calls = () => {
       voice: 'Voz C',
       sentiment: 'positivo',
       keywords: ['implementación', 'funcionando', 'ayuda'],
-      size: 200000,
-      type: 'entrante',
-      quality: 98,
-      location: 'Rosario',
-      device: 'Desktop',
-      network: 'Fiber',
-      battery: 100,
-      signal: 'Excelente',
-      recording: true,
-      pinned: true,
-      starred: true,
-      priority: 'normal',
-      category: 'ayuda',
-      duration_formatted: '4m 0s',
-      date: '2025-01-15',
-      start_time: '8:40 AM',
-      end_time: '8:45 AM',
-      notes: 'Cliente muy satisfecho con la implementación',
-      rating: 5,
-      feedback: 'Excelente servicio y atención',
-      resolution_time: 240,
-      satisfaction: 100,
-      channel: 'teléfono',
-      outcome: 'cerrado',
-      follow_up_needed: false,
-      created_by: 'Agente 3',
-      updated_at: '2025-01-15T08:45:00Z',
-      attachments: [],
-      shared_with: ['Equipo Soporte'],
-      permissions: 'read_write',
-      status: 'cerrado',
-      resolution: 'Implementación completada exitosamente',
-      next_action: 'Ninguna',
-      escalation_level: 0,
-      response_time: 2,
-      first_response_time: 1,
-      resolution_sla_met: true,
-      customer_satisfaction: 100,
-      internal_notes: 'Cliente extremadamente satisfecho',
-      custom_fields: {
-        priority: 'baja',
-        department: 'soporte_tecnico',
-        product: 'automatizacion_centro_medico',
-        version: '3.0.1'
-      }
+      size: 200000
     }
-  ]);
+  ];
 
-  const [selectedChatId, setSelectedChatId] = useState(1);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [newMessage, setNewMessage] = useState('');
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
-  const [showChatMenu, setShowChatMenu] = useState(false);
-  const [newTag, setNewTag] = useState('');
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [advancedFilters, setAdvancedFilters] = useState({
-    agent: '',
-    result: '',
-    priority: '',
-    category: '',
-    date_from: '',
-    date_to: ''
+  const [calls, setCalls] = useLocalStorage('ass-promesa-calls', initialCalls);
+  const [selectedCall, setSelectedCall] = useState(null);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newCall, setNewCall] = useState({
+    client: '',
+    duration: 120,
+    result: 'atendida',
+    agent: 'Agente 1',
+    tags: [],
+    transcript: '',
+    voice: 'Voz A',
+    sentiment: 'neutral'
   });
-  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
-  const messagesEndRef = useRef(null);
+  const [showCallMenu, setShowCallMenu] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filter, setFilter] = useState('all');
+  const [newTag, setNewTag] = useState('');
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(1);
+  const audioRef = useRef(null);
 
-  // Scroll automático a los nuevos mensajes
-  useEffect(() => {
-    scrollToBottom();
-  }, [chats, selectedChatId]);
+  const voiceOptions = [
+    { id: 'Voz A', name: 'Voz A - Masculina Clara', description: 'Voz clara y profesional' },
+    { id: 'Voz B', name: 'Voz B - Femenina Cálida', description: 'Voz amable y empática' },
+    { id: 'Voz C', name: 'Voz C - Neutra Profesional', description: 'Voz equilibrada y formal' },
+    { id: 'Voz D', name: 'Voz D - Formal Autoritaria', description: 'Voz firme y confiable' },
+  ];
 
-  const scrollToBottom = () => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const totalCalls = calls.length;
+  const totalDuration = calls.reduce((sum, call) => sum + call.duration, 0);
+  const averageDuration = totalCalls > 0 ? Math.round(totalDuration / totalCalls) : 0;
+  const successRate = totalCalls > 0 
+    ? Math.round((calls.filter(c => c.result === 'atendida').length / totalCalls) * 100) 
+    : 0;
 
-  const handleSelectChat = (chatId) => {
-    // Marcar como leído
-    const updatedChats = chats.map(chat => 
-      chat.id === chatId ? { ...chat, unread: 0 } : chat
-    );
-    setChats(updatedChats);
-    setSelectedChatId(chatId);
-    setShowChatMenu(false);
-  };
+  const filteredCalls = calls.filter(call => {
+    const matchesSearch = call.client.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         call.transcript.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         call.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
+    
+    if (filter === 'all') return matchesSearch;
+    if (filter === 'atendida') return matchesSearch && call.result === 'atendida';
+    if (filter === 'mensaje') return matchesSearch && call.result === 'mensaje';
+    if (filter === 'no contestó') return matchesSearch && call.result === 'no contestó';
+    if (filter === 'activo') return matchesSearch && call.connected;
+    if (filter === 'inactivo') return matchesSearch && !call.connected;
+    
+    return matchesSearch;
+  });
 
-  const handleSendMessage = () => {
-    if (!newMessage.trim() && !selectedImage) return;
+  const handleAddCall = () => {
+    if (!newCall.client.trim()) return;
 
-    const currentChat = chats.find(chat => chat.id === selectedChatId);
-    if (!currentChat) return;
-
-    const newMsg = {
+    const call = {
       id: Date.now(),
-      text: newMessage,
-      sender: 'user',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      read: false,
-      type: selectedImage ? 'image' : 'text',
-      ...(selectedImage && { image: selectedImage })
+      ...newCall,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      lastMessage: newCall.transcript.substring(0, 30) + '...',
+      connected: Math.random() > 0.5,
+      avatar: newCall.client.split(' ').map(word => word[0]).join('').substring(0, 2).toUpperCase(),
+      keywords: newCall.transcript.split(/\s+/).slice(0, 3).map(w => w.toLowerCase()),
+      size: Math.floor(Math.random() * 1000000) + 100000
     };
 
-    const updatedChats = chats.map(chat => {
-      if (chat.id === selectedChatId) {
-        return {
-          ...chat,
-          messages: [...chat.messages, newMsg],
-          lastMessage: selectedImage ? 'Imagen enviada' : newMessage,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          unread: chat.unread + 1
-        };
-      }
-      return chat;
+    setCalls([call, ...calls]);
+    setNewCall({
+      client: '',
+      duration: 120,
+      result: 'atendida',
+      agent: 'Agente 1',
+      tags: [],
+      transcript: '',
+      voice: 'Voz A',
+      sentiment: 'neutral'
     });
-
-    setChats(updatedChats);
-    setNewMessage('');
-    setSelectedImage(null);
-
-    // Simular respuesta automática del cliente
-    setTimeout(() => {
-      const clientResponse = {
-        id: Date.now() + 1,
-        text: getAutoResponse(newMessage),
-        sender: 'client',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        read: false,
-        type: 'text'
-      };
-
-      const updatedChatsWithResponse = updatedChats.map(chat => {
-        if (chat.id === selectedChatId) {
-          return {
-            ...chat,
-            messages: [...chat.messages, clientResponse],
-            lastMessage: clientResponse.text,
-            time: clientResponse.timestamp,
-            unread: chat.unread + 1
-          };
-        }
-        return chat;
-      });
-
-      setChats(updatedChatsWithResponse);
-    }, 1000 + Math.random() * 1000);
+    setShowAddForm(false);
   };
 
-  const getAutoResponse = (message) => {
-    const responses = [
-      'Gracias por su mensaje',
-      'Enseguida lo revisamos',
-      'Perfecto, muchas gracias',
-      'Todo listo por este lado',
-      'Excelente, seguiremos en contacto',
-      'Recibido, muchas gracias',
-      'Perfecto, lo tendremos en cuenta',
-      'Gracias por la información',
-      '¿Algo más en lo que pueda ayudarle?',
-      'Estaremos atentos a cualquier duda'
-    ];
-    return responses[Math.floor(Math.random() * responses.length)];
+  const handleDeleteCall = (callId) => {
+    setCalls(calls.filter(call => call.id !== callId));
+    if (selectedCall?.id === callId) setSelectedCall(null);
+    setShowCallMenu(false);
   };
 
-  const handleMarkAllAsRead = () => {
-    const updatedChats = chats.map(chat => ({ ...chat, unread: 0 }));
-    setChats(updatedChats);
+  const handleArchiveCall = (callId) => {
+    setCalls(calls.filter(call => call.id !== callId));
+    if (selectedCall?.id === callId) setSelectedCall(null);
+    setShowCallMenu(false);
   };
 
-  const handleImageUpload = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setSelectedImage(event.target.result);
-      };
-      reader.readAsDataURL(file);
-    }
+  const handleExportAudio = (callId) => {
+    const call = calls.find(c => c.id === callId);
+    if (!call || !call.audio_base64) return;
+
+    const link = document.createElement('a');
+    link.href = call.audio_base64;
+    link.download = `${call.client.replace(/\s+/g, '_')}_llamada_${call.id}.wav`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setShowCallMenu(false);
   };
 
-  const handleExportChat = (chatId) => {
-    const chat = chats.find(c => c.id === chatId);
-    if (!chat) return;
-
-    const chatText = chat.messages.map(msg => 
-      `[${msg.timestamp}] ${msg.sender === 'user' ? 'Yo' : chat.client}: ${msg.text || 'Imagen'}`
-    ).join('\n');
-
-    const blob = new Blob([chatText], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${chat.client}_chat_${chat.date.replace(/-/g, '_')}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    setShowChatMenu(false);
-  };
-
-  const handleArchiveChat = (chatId) => {
-    const updatedChats = chats.filter(chat => chat.id !== chatId);
-    setChats(updatedChats);
-    if (selectedChatId === chatId) {
-      const newSelectedChat = updatedChats[0];
-      setSelectedChatId(newSelectedChat ? newSelectedChat.id : null);
-    }
-    setShowChatMenu(false);
-  };
-
-  const handlePinChat = (chatId) => {
-    const updatedChats = chats.map(chat => 
-      chat.id === chatId ? { ...chat, pinned: !chat.pinned } : chat
-    );
-    setChats(updatedChats);
-    if (selectedChatId === chatId) {
-      setSelectedChatId(updatedChats.find(c => c.id === chatId)?.id);
-    }
-    setShowChatMenu(false);
-  };
-
-  const handleStarChat = (chatId) => {
-    const updatedChats = chats.map(chat => 
-      chat.id === chatId ? { ...chat, starred: !chat.starred } : chat
-    );
-    setChats(updatedChats);
-    if (selectedChatId === chatId) {
-      setSelectedChatId(updatedChats.find(c => c.id === chatId)?.id);
-    }
-    setShowChatMenu(false);
-  };
-
-  const handleAddTag = (chatId) => {
+  const handleAddTag = (callId) => {
     if (!newTag.trim()) return;
 
-    const updatedChats = chats.map(chat => {
-      if (chat.id === chatId) {
-        const newTags = [...chat.tags, newTag.trim()];
-        return { ...chat, tags: newTags };
+    setCalls(calls.map(call => {
+      if (call.id === callId) {
+        const newTags = [...call.tags, newTag.trim()];
+        return { ...call, tags: [...new Set(newTags)] };
       }
-      return chat;
-    });
-    setChats(updatedChats);
-    if (selectedChatId === chatId) {
-      setSelectedChatId(updatedChats.find(c => c.id === chatId)?.id);
-    }
+      return call;
+    }));
     setNewTag('');
   };
 
-  const handleRemoveTag = (chatId, tagToRemove) => {
-    const updatedChats = chats.map(chat => {
-      if (chat.id === chatId) {
-        const newTags = chat.tags.filter(tag => tag !== tagToRemove);
-        return { ...chat, tags: newTags };
+  const handleRemoveTag = (callId, tagToRemove) => {
+    setCalls(calls.map(call => {
+      if (call.id === callId) {
+        const newTags = call.tags.filter(tag => tag !== tagToRemove);
+        return { ...call, tags: newTags };
       }
-      return chat;
-    });
-    setChats(updatedChats);
-    if (selectedChatId === chatId) {
-      setSelectedChatId(updatedChats.find(c => c.id === chatId)?.id);
+      return call;
+    }));
+  };
+
+  const togglePlay = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
     }
   };
 
-  const filteredChats = chats.filter(chat =>
-    chat.client.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    chat.lastMessage.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const handleVolumeChange = (e) => {
+    const newVolume = parseFloat(e.target.value);
+    setVolume(newVolume);
+    if (audioRef.current) {
+      audioRef.current.volume = newVolume;
+    }
+  };
 
-  const selectedChat = chats.find(chat => chat.id === selectedChatId) || null;
+  useEffect(() => {
+    setShowCallMenu(false);
+  }, [selectedCall]);
 
-  const emojis = ['😀', '😂', '😍', '🥰', '😎', '🤩', '🥳', '😭', '😡', '🤯', '🥶', '😱', '👻', '👍', '👎', '👏', '🙌', '👌', '🙏', '🤝'];
+  const getResultIcon = (result) => {
+    if (result === 'atendida') return <PhoneCall className="w-4 h-4 text-green-500" />;
+    if (result === 'mensaje') return <MessageSquare className="w-4 h-4 text-yellow-500" />;
+    return <PhoneMissed className="w-4 h-4 text-red-500" />;
+  };
 
-  // Separar chats fijados de regulares
-  const pinnedChats = filteredChats.filter(chat => chat.pinned);
-  const regularChats = filteredChats.filter(chat => !chat.pinned);
-
-  const totalMessages = chats.reduce((sum, chat) => sum + chat.messages.length, 0);
-  const activeClients = chats.filter(chat => chat.connected).length;
+  const getResultColor = (result) => {
+    if (result === 'atendida') return 'bg-green-500/20 text-green-400';
+    if (result === 'mensaje') return 'bg-yellow-500/20 text-yellow-400';
+    return 'bg-red-500/20 text-red-400';
+  };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="flex h-full bg-gradient-overlay rounded-2xl border border-slate-700/50 backdrop-blur-sm overflow-hidden"
+      className="h-full bg-gradient-overlay rounded-2xl border border-slate-700/50 backdrop-blur-sm overflow-hidden flex flex-col"
     >
-      {/* Sidebar de chats - tamaño controlado */}
-      <div className={`${sidebarCollapsed ? 'w-20' : 'w-80'} border-r border-slate-700/50 flex flex-col h-full bg-slate-900/30 backdrop-blur-sm`}>
-        {/* Header del sidebar */}
-        <div className="p-4 border-b border-slate-700/50 bg-slate-800/30">
-          <div className="flex items-center justify-between">
-            {!sidebarCollapsed && (
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
-                  <MessageCircle className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="text-xl font-semibold text-white">Chats</h3>
-              </div>
-            )}
-            <motion.button
-              onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
-            >
-              {sidebarCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
-            </motion.button>
+      {/* Header Principal */}
+      <div className="p-6 border-b border-slate-700/50 bg-slate-800/30">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-2xl font-bold text-white">{t('calls.header_title')}</h1>
+            <p className="text-slate-400">{t('calls.header_desc')}</p>
+          </div>
+          <motion.button
+            onClick={() => setShowAddForm(true)}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-lg transition-colors flex items-center"
+            title="Agregar nueva llamada"
+          >
+            <Plus className="w-4 h-4" />
+          </motion.button>
+        </div>
+
+        {/* Estadísticas */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="bg-gradient-to-r from-blue-600/30 to-blue-800/30 rounded-xl p-4 border border-blue-500/30">
+            <div className="flex items-center space-x-2 mb-2">
+              <BarChart3 className="w-5 h-5 text-blue-400" />
+              <span className="text-slate-300">{t('calls.stats.total')}</span>
+            </div>
+            <div className="text-2xl font-bold text-white">{totalCalls}</div>
           </div>
           
-          {!sidebarCollapsed && (
-            <>
-              <div className="flex items-center justify-between mt-3 mb-3">
-                <h4 className="text-lg font-medium text-white">Clientes</h4>
-                {chats.some(chat => chat.unread > 0) && (
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={handleMarkAllAsRead}
-                    className="text-blue-400 hover:text-blue-300 text-sm"
-                  >
-                    Marcar todos como leídos
-                  </motion.button>
-                )}
-              </div>
-              
-              {/* Barra de búsqueda */}
-              <div className="relative">
+          <div className="bg-gradient-to-r from-green-600/30 to-green-800/30 rounded-xl p-4 border border-green-500/30">
+            <div className="flex items-center space-x-2 mb-2">
+              <TrendingUp className="w-5 h-5 text-green-400" />
+              <span className="text-slate-300">{t('calls.stats.success')}</span>
+            </div>
+            <div className="text-2xl font-bold text-green-400">{successRate}%</div>
+          </div>
+          
+          <div className="bg-gradient-to-r from-purple-600/30 to-purple-800/30 rounded-xl p-4 border border-purple-500/30">
+            <div className="flex items-center space-x-2 mb-2">
+              <ClockIcon className="w-5 h-5 text-purple-400" />
+              <span className="text-slate-300">{t('calls.stats.avg_duration')}</span>
+            </div>
+            <div className="text-2xl font-bold text-purple-400">{averageDuration}s</div>
+          </div>
+          
+          <div className="bg-gradient-to-r from-cyan-600/30 to-cyan-800/30 rounded-xl p-4 border border-cyan-500/30">
+            <div className="flex items-center space-x-2 mb-2">
+              <Signal className="w-5 h-5 text-cyan-400" />
+              <span className="text-slate-300">{t('calls.stats.online')}</span>
+            </div>
+            <div className="text-2xl font-bold text-cyan-400">{calls.filter(c => c.connected).length}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Contenido Principal */}
+      <div className="flex-1 overflow-hidden p-6">
+        <div className="flex h-full gap-6">
+          {/* Panel Izquierdo - Lista de Llamadas */}
+          <div className="w-1/3 bg-slate-900/30 rounded-xl border border-slate-700/50 backdrop-blur-sm p-4 flex flex-col">
+            {/* Filtros */}
+            <div className="mb-4">
+              <div className="relative mb-3">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
-                  placeholder="Buscar chats..."
+                  placeholder={t('search.calls')}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full pl-10 pr-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
-            </>
-          )}
-        </div>
-
-        {/* Estadísticas */}
-        {!sidebarCollapsed && (
-          <div className="p-4 border-b border-slate-700/50 bg-slate-800/20">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-3 bg-slate-700/30 rounded-lg">
-                <div className="text-xl font-bold text-white">{chats.length}</div>
-                <div className="text-slate-400 text-xs">Chats</div>
-              </div>
-              <div className="text-center p-3 bg-slate-700/30 rounded-lg">
-                <div className="text-xl font-bold text-green-400">{activeClients}</div>
-                <div className="text-slate-400 text-xs">Conectados</div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Lista de chats con scroll */}
-        <div className="flex-1 overflow-y-auto">
-          {!sidebarCollapsed && (
-            <>
-              {pinnedChats.length > 0 && (
-                <div className="p-2 bg-slate-800/30 border-b border-slate-700/50">
-                  <div className="flex items-center space-x-2 text-slate-400 text-sm">
-                    <Pin className="w-4 h-4" />
-                    <span>Fijados</span>
-                  </div>
-                </div>
-              )}
               
-              {pinnedChats.map((chat) => (
-                <ChatItem
-                  key={chat.id}
-                  chat={chat}
-                  isSelected={selectedChatId === chat.id}
-                  onSelect={handleSelectChat}
-                  onMenuToggle={() => setShowChatMenu(showChatMenu === chat.id ? null : chat.id)}
-                  showMenu={showChatMenu === chat.id}
-                  onPin={handlePinChat}
-                  onStar={handleStarChat}
-                  onDelete={() => handleArchiveChat(chat.id)}
-                  onArchive={() => handleArchiveChat(chat.id)}
-                  onExport={() => handleExportChat(chat.id)}
-                />
-              ))}
-
-              {regularChats.length > 0 && pinnedChats.length > 0 && (
-                <div className="p-2 bg-slate-800/30 border-b border-slate-700/50">
-                  <div className="text-slate-400 text-sm">Otros chats</div>
-                </div>
-              )}
-
-              {regularChats.map((chat) => (
-                <ChatItem
-                  key={chat.id}
-                  chat={chat}
-                  isSelected={selectedChatId === chat.id}
-                  onSelect={handleSelectChat}
-                  onMenuToggle={() => setShowChatMenu(showChatMenu === chat.id ? null : chat.id)}
-                  showMenu={showChatMenu === chat.id}
-                  onPin={handlePinChat}
-                  onStar={handleStarChat}
-                  onDelete={() => handleArchiveChat(chat.id)}
-                  onArchive={() => handleArchiveChat(chat.id)}
-                  onExport={() => handleExportChat(chat.id)}
-                />
-              ))}
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Panel principal de mensajes */}
-      <div className={`${sidebarCollapsed ? 'w-full' : 'w-2/3'} flex flex-col h-full bg-slate-900/20`}>
-        {selectedChat ? (
-          <>
-            {/* Header del chat con menú de 3 puntos */}
-            <div className="p-4 border-b border-slate-700/50 bg-slate-800/30 flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="relative">
-                  <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-sm">{selectedChat.avatar}</span>
-                  </div>
-                  {selectedChat.connected && (
-                    <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-charcoal-900 rounded-full"></div>
-                  )}
-                </div>
-                <div>
-                  <h4 className="text-white font-medium">{selectedChat.client}</h4>
-                  <p className="text-slate-400 text-sm">
-                    {selectedChat.connected ? 'En línea' : 'Desconectado'}
-                    {selectedChat.lastSeen !== 'online' && ` • Última vez ${selectedChat.lastSeen}`}
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex items-center space-x-2">
-                <motion.button
-                  onClick={() => handleExportChat(selectedChat.id)}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
-                  title="Exportar chat"
+              <div className="relative">
+                <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <select
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none"
                 >
-                  <Download className="w-4 h-4" />
-                </motion.button>
-                <motion.button
-                  onClick={() => handlePinChat(selectedChat.id)}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  className={`p-2 transition-colors ${
-                    selectedChat.pinned 
-                      ? 'text-yellow-400 hover:text-yellow-300 hover:bg-yellow-500/20' 
-                      : 'text-slate-400 hover:text-white hover:bg-slate-700'
-                  }`}
-                  title={selectedChat.pinned ? 'Desfijar' : 'Fijar'}
-                >
-                  <Pin className="w-4 h-4" />
-                </motion.button>
-                <motion.button
-                  onClick={() => handleStarChat(selectedChat.id)}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  className={`p-2 transition-colors ${
-                    selectedChat.starred 
-                      ? 'text-yellow-400 hover:text-yellow-300 hover:bg-yellow-500/20' 
-                      : 'text-slate-400 hover:text-white hover:bg-slate-700'
-                  }`}
-                  title={selectedChat.starred ? 'Desdestacar' : 'Destacar'}
-                >
-                  <Star className="w-4 h-4" />
-                </motion.button>
-                
-                {/* Menú de 3 puntos */}
-                <div className="relative">
-                  <motion.button
-                    onClick={() => setShowChatMenu(!showChatMenu)}
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
-                  >
-                    <MoreVertical className="w-4 h-4" />
-                  </motion.button>
-                  
-                  <AnimatePresence>
-                    {showChatMenu && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                        className="absolute right-0 top-12 bg-slate-800 border border-slate-700 rounded-lg shadow-lg py-2 z-50 min-w-48"
-                      >
-                        <button
-                          onClick={() => {
-                            handleExportChat(selectedChat.id);
-                            setShowChatMenu(false);
-                          }}
-                          className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
-                        >
-                          <Download className="w-4 h-4" />
-                          <span>Exportar chat</span>
-                        </button>
-                        <button
-                          onClick={() => {
-                            handlePinChat(selectedChat.id);
-                            setShowChatMenu(false);
-                          }}
-                          className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
-                        >
-                          <Pin className="w-4 h-4" />
-                          <span>{selectedChat.pinned ? 'Desfijar' : 'Fijar'}</span>
-                        </button>
-                        <button
-                          onClick={() => {
-                            handleStarChat(selectedChat.id);
-                            setShowChatMenu(false);
-                          }}
-                          className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
-                        >
-                          <Star className="w-4 h-4" />
-                          <span>{selectedChat.starred ? 'Desdestacar' : 'Destacar'}</span>
-                        </button>
-                        <button
-                          onClick={() => {
-                            handleArchiveChat(selectedChat.id);
-                            setShowChatMenu(false);
-                          }}
-                          className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
-                        >
-                          <Archive className="w-4 h-4" />
-                          <span>Archivar</span>
-                        </button>
-                        <button
-                          onClick={() => {
-                            handleArchiveChat(selectedChat.id);
-                            setShowChatMenu(false);
-                          }}
-                          className="w-full px-4 py-2 text-left text-red-400 hover:bg-slate-700 flex items-center space-x-2"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                          <span>Eliminar</span>
-                        </button>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                  <option value="all">{t('calls.filters.all')}</option>
+                  <option value="atendida">{t('calls.filters.attended')}</option>
+                  <option value="mensaje">{t('calls.filters.message')}</option>
+                  <option value="no contestó">{t('calls.filters.missed')}</option>
+                  <option value="activo">{t('calls.filters.active')}</option>
+                  <option value="inactivo">{t('calls.filters.inactive')}</option>
+                </select>
               </div>
             </div>
 
-            {/* Área de mensajes con scroll */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900/20">
-              <AnimatePresence>
-                {selectedChat.messages.map((message) => (
+            {/* Lista de Llamadas */}
+            <div className="flex-1 overflow-y-auto">
+              {filteredCalls.length > 0 ? (
+                filteredCalls.map((call) => (
                   <motion.div
-                    key={message.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                    key={call.id}
+                    layout
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    onClick={() => setSelectedCall(call)}
+                    whileHover={{ backgroundColor: 'rgba(30, 41, 59, 0.3)' }}
+                    className={`p-3 border-b border-slate-700/30 cursor-pointer transition-colors rounded-lg mb-2 ${
+                      selectedCall?.id === call.id 
+                        ? 'bg-gradient-to-r from-blue-500/20 to-purple-500/20 border-l-4 border-blue-500' 
+                        : 'hover:bg-slate-800/30'
+                    }`}
                   >
-                    <div className={`max-w-xs lg:max-w-md px-4 py-3 rounded-2xl relative ${
-                      message.sender === 'user' 
-                        ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white' 
-                        : 'bg-slate-700 text-white'
-                    }`}>
-                      {message.type === 'image' && message.image ? (
-                        <div className="space-y-2">
-                          <img
-                            src={message.image}
-                            alt="Mensaje adjunto"
-                            className="max-w-xs max-h-48 rounded-lg cursor-pointer hover:opacity-90 transition-opacity"
-                            onClick={() => {
-                              const newWindow = window.open();
-                              newWindow.document.write(`<img src="${message.image}" style="width:100%;height:100%;" />`);
-                            }}
-                          />
-                          {message.text && <p className="text-sm">{message.text}</p>}
+                    <div className="flex items-center space-x-3">
+                      {/* Avatar del cliente */}
+                      <div className="relative flex-shrink-0">
+                        <div className={`w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center ${
+                          selectedCall?.id === call.id ? 'ring-2 ring-blue-400' : ''
+                        }`}>
+                          <span className="text-white font-bold text-sm">{call.avatar}</span>
                         </div>
-                      ) : (
-                        <p>{message.text}</p>
-                      )}
-                      <div className="flex items-center justify-end space-x-1 mt-1">
-                        <span className="text-xs opacity-75">{message.timestamp}</span>
-                        {message.sender === 'user' && (
-                          <CheckCircle className={`w-3 h-3 ${message.read ? 'text-green-300' : 'text-slate-300'}`} />
+                        {call.connected && (
+                          <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-slate-900 rounded-full"></div>
                         )}
+                      </div>
+                      
+                      <div className="flex-1 min-w-0 overflow-hidden">
+                        {/* Nombre del cliente y hora */}
+                        <div className="flex items-center justify-between mb-1">
+                          <p className={`font-medium truncate ${
+                            selectedCall?.id === call.id ? 'text-white' : 'text-white'
+                          }`}>{call.client}</p>
+                          <div className="flex items-center space-x-2">
+                            <span className="text-slate-500 text-sm flex items-center">
+                              <ClockIcon className="w-3 h-3 mr-1" />
+                              {call.time}
+                            </span>
+                            <span className={`text-xs px-2 py-1 rounded-full flex items-center gap-1 ${
+                              getResultColor(call.result)
+                            }`}>
+                              {getResultIcon(call.result)}
+                              {call.result}
+                            </span>
+                          </div>
+                        </div>
+                        
+                        {/* Último mensaje */}
+                        <p className="text-slate-400 text-sm truncate mb-2 flex items-start">
+                          <MessageSquare className="w-3 h-3 mt-0.5 mr-1 text-slate-500 flex-shrink-0" />
+                          {call.lastMessage}
+                        </p>
+                        
+                        {/* Etiquetas */}
+                        <div className="flex flex-wrap gap-1">
+                          {call.tags.slice(0, 2).map((tag, index) => (
+                            <span key={index} className="bg-slate-700 text-slate-300 text-xs px-2 py-0.5 rounded-full flex items-center">
+                              <Tag className="w-3 h-3 mr-1" />
+                              {tag}
+                            </span>
+                          ))}
+                          {call.tags.length > 2 && (
+                            <span className="bg-slate-700 text-slate-300 text-xs px-2 py-0.5 rounded-full">
+                              +{call.tags.length - 2}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </motion.div>
-                ))}
-              </AnimatePresence>
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Selector de emojis */}
-            {showEmojiPicker && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                className="p-3 bg-slate-700 rounded-lg grid grid-cols-10 gap-1"
-              >
-                {emojis.map((emoji, index) => (
-                  <motion.button
-                    key={index}
-                    whileHover={{ scale: 1.2 }}
-                    whileTap={{ scale: 0.9 }}
-                    onClick={() => setNewMessage(prev => prev + emoji)}
-                    className="text-lg hover:bg-slate-600 rounded p-1"
-                  >
-                    {emoji}
-                  </motion.button>
-                ))}
-              </motion.div>
-            )}
-
-            {/* Input de imagen */}
-            {selectedImage && (
-              <div className="p-2 bg-slate-700 rounded-lg flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <img src={selectedImage} alt="Vista previa" className="w-12 h-12 rounded object-cover" />
-                  <span className="text-sm text-slate-300">Imagen seleccionada</span>
+                ))
+              ) : (
+                <div className="p-8 text-center">
+                  <Phone className="w-12 h-12 text-slate-500 mx-auto mb-2" />
+                  <p className="text-slate-400">{t('calls.empty.title')}</p>
                 </div>
-                <button
-                  onClick={() => setSelectedImage(null)}
-                  className="text-red-400 hover:text-red-300"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Panel Derecho - Detalles */}
+          <div className="flex-1 bg-slate-900/20 rounded-xl border border-slate-700/50 backdrop-blur-sm p-4">
+            {selectedCall ? (
+              <>
+                {/* Header del detalle */}
+                <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-700/50">
+                  <div className="flex items-center space-x-3">
+                    <div className="relative">
+                      <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                        <span className="text-white font-bold text-sm">{selectedCall.avatar}</span>
+                      </div>
+                      {selectedCall.connected && (
+                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-slate-900 rounded-full"></div>
+                      )}
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-semibold text-white">{selectedCall.client}</h2>
+                      <p className="text-slate-400 text-sm">
+                        {selectedCall.connected ? t('calls.detail.online') : t('calls.detail.offline')}
+                        {selectedCall.lastSeen !== 'online' && ` • ${t('calls.detail.last_seen_prefix')} ${selectedCall.lastSeen}`}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="relative">
+                    <motion.button
+                      onClick={() => setShowCallMenu(!showCallMenu)}
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
+                      title={t('calls.menu.title')}
+                    >
+                      <MoreVertical className="w-4 h-4" />
+                    </motion.button>
+                    
+                    <AnimatePresence>
+                      {showCallMenu && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                          className="absolute right-0 top-12 bg-slate-800 border border-slate-700 rounded-lg shadow-lg py-2 z-50 min-w-48"
+                        >
+                          <button
+                            onClick={() => handleExportAudio(selectedCall.id)}
+                            className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
+                          >
+                            <Download className="w-4 h-4" />
+                            <span>{t('calls.menu.download_audio')}</span>
+                          </button>
+                          <button
+                            onClick={() => handleArchiveCall(selectedCall.id)}
+                            className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
+                          >
+                            <Archive className="w-4 h-4" />
+                            <span>{t('calls.menu.archive')}</span>
+                          </button>
+                          <button
+                            onClick={() => handleDeleteCall(selectedCall.id)}
+                            className="w-full px-4 py-2 text-left text-red-400 hover:bg-slate-700 flex items-center space-x-2"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                            <span>{t('calls.menu.delete')}</span>
+                          </button>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+
+                {/* Detalles de la llamada */}
+                <div className="space-y-6">
+                  {/* Información básica */}
+                  <div className="bg-gradient-overlay rounded-xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                    <h3 className="text-lg font-medium text-white mb-4">{t('calls.info.title')}</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <p className="text-slate-400 text-sm">{t('calls.info.duration')}</p>
+                        <p className="text-white font-medium">{selectedCall.duration} {t('calls.info.seconds_suffix')}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-400 text-sm">{t('calls.info.result')}</p>
+                        <p className={`font-medium ${
+                          selectedCall.result === 'atendida' ? 'text-green-400' :
+                          selectedCall.result === 'mensaje' ? 'text-yellow-400' :
+                          'text-red-400'
+                        }`}>
+                          {selectedCall.result}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-slate-400 text-sm">{t('calls.info.agent')}</p>
+                        <p className="text-white font-medium">{selectedCall.agent}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-400 text-sm">{t('calls.info.voice')}</p>
+                        <p className="text-white font-medium">{selectedCall.voice}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Reproductor de audio */}
+                  <div className="bg-gradient-overlay rounded-xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                    <h3 className="text-lg font-medium text-white mb-4">{t('calls.audio.title')}</h3>
+                    <div className="bg-slate-800/30 rounded-lg p-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-3">
+                          <motion.button
+                            onClick={togglePlay}
+                            whileHover={{ scale: 1.1 }}
+                            whileTap={{ scale: 0.9 }}
+                            className="p-2 bg-blue-500 rounded-full text-white"
+                          >
+                            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                          </motion.button>
+                          
+                          <div className="flex items-center space-x-2">
+                            <Volume2Icon className="w-4 h-4 text-slate-400" />
+                            <input
+                              type="range"
+                              min="0"
+                              max="1"
+                              step="0.01"
+                              value={volume}
+                              onChange={handleVolumeChange}
+                              className="w-24 accent-blue-500"
+                            />
+                          </div>
+                        </div>
+                        
+                        <motion.button
+                          onClick={() => handleExportAudio(selectedCall.id)}
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded-lg transition-colors"
+                          title={t('calls.menu.download_audio')}
+                        >
+                          <Download className="w-4 h-4" />
+                        </motion.button>
+                      </div>
+                      
+                      <audio
+                        ref={audioRef}
+                        src={selectedCall.audio_base64}
+                        onEnded={() => setIsPlaying(false)}
+                        className="w-full mt-2"
+                      />
+                    </div>
+                    <p className="text-slate-400 text-sm mt-2">{t('calls.audio.size')}: {(selectedCall.size / 1024 / 1024).toFixed(2)} MB</p>
+                  </div>
+
+                  {/* Transcripción */}
+                  <div className="bg-gradient-overlay rounded-xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                    <h3 className="text-lg font-medium text-white mb-4">{t('calls.transcript.title')}</h3>
+                    <div className="bg-slate-800/30 rounded-lg p-4">
+                      <p className="text-slate-300 leading-relaxed whitespace-pre-line">{selectedCall.transcript}</p>
+                    </div>
+                  </div>
+
+                  {/* Etiquetas */}
+                  <div className="bg-gradient-overlay rounded-xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                    <h3 className="text-lg font-medium text-white mb-4">{t('calls.tags.title')}</h3>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {selectedCall.tags.map((tag, index) => (
+                        <span
+                          key={index}
+                          className="inline-flex items-center space-x-1 bg-slate-700 text-slate-300 text-sm px-3 py-1.5 rounded-full"
+                        >
+                          <Tag className="w-3 h-3" />
+                          <span>{tag}</span>
+                          <button
+                            onClick={() => handleRemoveTag(selectedCall.id, tag)}
+                            className="text-slate-400 hover:text-white"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex space-x-2">
+                      <input
+                        type="text"
+                        value={newTag}
+                        onChange={(e) => setNewTag(e.target.value)}
+                        placeholder={t('calls.tags.placeholder')}
+                        className="flex-1 px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onKeyPress={(e) => e.key === 'Enter' && handleAddTag(selectedCall.id)}
+                      />
+                      <motion.button
+                        onClick={() => handleAddTag(selectedCall.id)}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors"
+                      >
+                        {t('calls.tags.add')}
+                      </motion.button>
+                    </div>
+                  </div>
+
+                  {/* Metadata */}
+                  <div className="bg-gradient-overlay rounded-xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                    <h3 className="text-lg font-medium text-white mb-4">{t('calls.metadata.title')}</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <p className="text-slate-400 text-sm">{t('calls.metadata.sentiment')}</p>
+                        <p className={`font-medium capitalize ${
+                          selectedCall.sentiment === 'positivo' ? 'text-green-400' :
+                          selectedCall.sentiment === 'negativo' ? 'text-red-400' :
+                          'text-slate-400'
+                        }`}>
+                          {selectedCall.sentiment}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-slate-400 text-sm">{t('calls.metadata.keywords')}</p>
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {selectedCall.keywords.map((keyword, index) => (
+                            <span key={index} className="bg-slate-700 text-slate-300 text-xs px-2 py-1 rounded">
+                              {keyword}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="flex-1 flex items-center justify-center">
+                <div className="text-center">
+                  <Phone className="w-16 h-16 text-slate-500 mx-auto mb-4" />
+                  <p className="text-slate-400 text-lg">{t('calls.empty.select')}</p>
+                  <p className="text-slate-500 text-sm mt-2">{t('calls.empty.create')}</p>
+                </div>
               </div>
             )}
+          </div>
+        </div>
+      </div>
 
-            {/* Barra de escritura */}
-            <div className="p-4 border-t border-slate-700/50 bg-slate-800/30">
-              <div className="flex items-center space-x-3">
+      {/* Formulario de nueva llamada */}
+      <AnimatePresence>
+        {showAddForm && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setShowAddForm(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-gradient-overlay rounded-2xl border border-slate-700/50 backdrop-blur-sm p-6 w-full max-w-md"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-xl font-semibold text-white">{t('calls.new.title')}</h3>
                 <motion.button
+                  onClick={() => setShowAddForm(false)}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
-                  onClick={() => document.getElementById('file-input').click()}
+                  className="text-slate-400 hover:text-white"
                 >
-                  <Paperclip className="w-5 h-5" />
-                  <input
-                    id="file-input"
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                    className="hidden"
-                  />
+                  <X className="w-6 h-6" />
                 </motion.button>
-                
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-                  className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-colors"
-                >
-                  <Smile className="w-5 h-5" />
-                </motion.button>
-                
-                <div className="flex-1 relative">
+              </div>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-slate-300 text-sm mb-2">{t('calls.new.client_label')}</label>
                   <input
                     type="text"
-                    value={newMessage}
-                    onChange={(e) => setNewMessage(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                    placeholder="Escribe un mensaje..."
+                    value={newCall.client}
+                    onChange={(e) => setNewCall({...newCall, client: e.target.value})}
                     className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder={t('calls.new.client_placeholder')}
                   />
                 </div>
                 
+                <div>
+                  <label className="block text-slate-300 text-sm mb-2">{t('calls.new.duration_label')}</label>
+                  <input
+                    type="number"
+                    value={newCall.duration}
+                    onChange={(e) => setNewCall({...newCall, duration: parseInt(e.target.value) || 0})}
+                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    min="1"
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-slate-300 text-sm mb-2">{t('calls.new.result_label')}</label>
+                  <select
+                    value={newCall.result}
+                    onChange={(e) => setNewCall({...newCall, result: e.target.value})}
+                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="atendida">{t('calls.new.result.attended')}</option>
+                    <option value="mensaje">{t('calls.new.result.message')}</option>
+                    <option value="no contestó">{t('calls.new.result.missed')}</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label className="block text-slate-300 text-sm mb-2">{t('calls.new.agent_label')}</label>
+                  <select
+                    value={newCall.agent}
+                    onChange={(e) => setNewCall({...newCall, agent: e.target.value})}
+                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="Agente 1">Agente 1</option>
+                    <option value="Agente 2">Agente 2</option>
+                    <option value="Agente 3">Agente 3</option>
+                    <option value="Agente 4">Agente 4</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label className="block text-slate-300 text-sm mb-2">{t('calls.new.transcript_label')}</label>
+                  <textarea
+                    value={newCall.transcript}
+                    onChange={(e) => setNewCall({...newCall, transcript: e.target.value})}
+                    rows={4}
+                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                    placeholder={t('calls.new.transcript_placeholder')}
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-slate-300 text-sm mb-2">{t('calls.new.voice_label')}</label>
+                  <select
+                    value={newCall.voice}
+                    onChange={(e) => setNewCall({...newCall, voice: e.target.value})}
+                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    {voiceOptions.map((voice) => (
+                      <option key={voice.id} value={voice.id}>
+                        {voice.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                
+                <div>
+                  <label className="block text-slate-300 text-sm mb-2">{t('calls.new.sentiment_label')}</label>
+                  <select
+                    value={newCall.sentiment}
+                    onChange={(e) => setNewCall({...newCall, sentiment: e.target.value})}
+                    className="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="positivo">{t('calls.new.sentiment.positive')}</option>
+                    <option value="neutral">{t('calls.new.sentiment.neutral')}</option>
+                    <option value="negativo">{t('calls.new.sentiment.negative')}</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div className="flex justify-end space-x-3 mt-6">
                 <motion.button
-                  onClick={handleSendMessage}
+                  onClick={() => setShowAddForm(false)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  disabled={!newMessage.trim() && !selectedImage}
-                  className="bg-blue-500 hover:bg-blue-600 disabled:bg-slate-600 text-white p-3 rounded-lg transition-colors"
+                  className="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg transition-colors"
                 >
-                  <Send className="w-5 h-5" />
+                  {t('calls.new.cancel')}
+                </motion.button>
+                <motion.button
+                  onClick={handleAddCall}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white px-6 py-2 rounded-lg transition-all duration-300 flex items-center"
+                >
+                  <Plus className="w-4 h-4 inline mr-2" />
+                  {t('calls.new.create')}
                 </motion.button>
               </div>
-            </div>
-          </>
-        ) : (
-          <div className="flex-1 flex items-center justify-center">
-            <div className="text-center">
-              <MessageCircle className="w-16 h-16 text-slate-500 mx-auto mb-4" />
-              <p className="text-slate-400 text-lg">Selecciona un chat para comenzar</p>
-              <p className="text-slate-500 text-sm mt-2">Elige un cliente de la lista para iniciar la conversación</p>
-            </div>
-          </div>
-        )}
-      </div>
-    </motion.div>
-  );
-};
-
-// Componente para cada item de chat
-const ChatItem = ({ 
-  chat, 
-  isSelected, 
-  onSelect, 
-  onMenuToggle, 
-  showMenu, 
-  onPin, 
-  onStar, 
-  onDelete, 
-  onArchive, 
-  onExport 
-}) => {
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      onClick={() => onSelect(chat.id)}
-      whileHover={{ backgroundColor: 'rgba(30, 41, 59, 0.3)' }}
-      className={`p-4 border-b border-slate-700/30 cursor-pointer transition-colors relative h-20 ${
-        isSelected 
-          ? 'bg-gradient-to-r from-blue-500/20 to-purple-500/20 border-l-4 border-blue-500 shadow-lg' 
-          : 'hover:bg-slate-800/30'
-      }`}
-    >
-      <div className="flex items-center space-x-3 h-full">
-        {/* Avatar del cliente */}
-        <div className="relative flex-shrink-0">
-          <div className={`w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center ${
-            isSelected ? 'ring-2 ring-blue-400' : ''
-          }`}>
-            <span className="text-white font-bold text-sm">{chat.avatar}</span>
-          </div>
-          {chat.connected && (
-            <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-charcoal-900 rounded-full"></div>
-          )}
-          {chat.pinned && (
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-500 rounded-full flex items-center justify-center">
-              <Pin className="w-2 h-2 text-white" />
-            </div>
-          )}
-        </div>
-        
-        <div className="flex-1 min-w-0 overflow-hidden">
-          {/* Nombre del cliente y hora */}
-          <div className="flex items-center justify-between mb-1">
-            <div className="flex items-center space-x-2">
-              <p className={`font-medium truncate ${
-                isSelected ? 'text-white' : 'text-white'
-              }`}>{chat.client}</p>
-              {chat.pinned && (
-                <Pin className="w-3 h-3 text-yellow-400" />
-              )}
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="text-slate-500 text-sm">{chat.time}</span>
-              {chat.unread > 0 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center flex-shrink-0"
-                >
-                  {chat.unread}
-                </motion.span>
-              )}
-            </div>
-          </div>
-          {/* Último mensaje */}
-          <p className={`text-sm truncate mb-1 ${
-            isSelected ? 'text-blue-300' : 'text-slate-400'
-          }`}>{chat.lastMessage}</p>
-          {/* Estado de conexión */}
-          <div className="flex items-center space-x-2">
-            <span className={`text-xs font-medium ${
-              chat.connected ? 'text-green-400' : 'text-slate-500'
-            }`}>
-              {chat.connected ? 'En línea' : 'Desconectado'}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Menú de 3 puntos */}
-      <div className="absolute right-2 top-2">
-        <motion.button
-          onClick={(e) => {
-            e.stopPropagation();
-            onMenuToggle();
-          }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          className="p-1 text-slate-400 hover:text-white hover:bg-slate-700 rounded transition-colors"
-        >
-          <MoreVertical className="w-4 h-4" />
-        </motion.button>
-        
-        <AnimatePresence>
-          {showMenu && (
-            <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              onClick={(e) => e.stopPropagation()}
-              className="absolute right-0 top-8 bg-slate-800 border border-slate-700 rounded-lg shadow-lg py-2 z-50 min-w-48"
-            >
-              <button
-                onClick={() => {
-                  onPin(chat.id);
-                  e.stopPropagation();
-                }}
-                className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
-              >
-                <Pin className="w-4 h-4" />
-                <span>{chat.pinned ? 'Desfijar' : 'Fijar'}</span>
-              </button>
-              <button
-                onClick={() => {
-                  onStar(chat.id);
-                  e.stopPropagation();
-                }}
-                className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
-              >
-                <Star className="w-4 h-4" />
-                <span>{chat.starred ? 'Desdestacar' : 'Destacar'}</span>
-              </button>
-              <button
-                onClick={() => {
-                  onExport(chat.id);
-                  e.stopPropagation();
-                }}
-                className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
-              >
-                <Download className="w-4 h-4" />
-                <span>Exportar</span>
-              </button>
-              <button
-                onClick={() => {
-                  onArchive(chat.id);
-                  e.stopPropagation();
-                }}
-                className="w-full px-4 py-2 text-left text-slate-300 hover:bg-slate-700 flex items-center space-x-2"
-              >
-                <Archive className="w-4 h-4" />
-                <span>Archivar</span>
-              </button>
-              <button
-                onClick={() => {
-                  onDelete(chat.id);
-                  e.stopPropagation();
-                }}
-                className="w-full px-4 py-2 text-left text-red-400 hover:bg-slate-700 flex items-center space-x-2"
-              >
-                <Trash2 className="w-4 h-4" />
-                <span>Eliminar</span>
-              </button>
             </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 };
 
-export default Chats;
+export default Calls;

@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Clock, TrendingUp, XCircle, CheckCircle } from 'lucide-react';
 import { getErrors, saveErrors, getExecutions } from '../../services/dataService';
+import { useLocale } from '../../contexts/LocaleContext';
 
 const Errors = () => {
   const [errors, setErrors] = useState(getErrors());
   const executions = getExecutions();
+  const { t } = useLocale();
   const [errorTypes, setErrorTypes] = useState([
     { id: 1, type: 'Conexión fallida', time: 'Hace 5 min', severity: 'alta', resolved: false },
     { id: 2, type: 'Tiempo de espera', time: 'Hace 15 min', severity: 'media', resolved: false },
@@ -43,8 +45,7 @@ const Errors = () => {
       transition={{ duration: 0.6 }}
       className="space-y-6"
     >
-      <div className="flex items-center justify-between">
-        <h3 className="text-xl font-semibold text-white">Errores y Fallos</h3>
+      <div className="flex items-center justify-end">
         <motion.button
           onClick={handleAddError}
           whileHover={{ scale: 1.05 }}
@@ -52,7 +53,7 @@ const Errors = () => {
           className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl font-medium transition-colors flex items-center space-x-2"
         >
           <AlertTriangle className="w-4 h-4" />
-          <span>Agregar Error</span>
+          <span>{t('errors.add') || 'Agregar Error'}</span>
         </motion.button>
       </div>
 
@@ -63,7 +64,7 @@ const Errors = () => {
               <AlertTriangle className="w-6 h-6 text-red-400" />
             </div>
             <div>
-              <p className="text-slate-400 text-sm">Total Errores</p>
+              <p className="text-slate-400 text-sm">{t('errors.total')}</p>
               <p className="text-2xl font-bold text-white">{errors}</p>
             </div>
           </div>
@@ -75,7 +76,7 @@ const Errors = () => {
               <TrendingUp className="w-6 h-6 text-yellow-400" />
             </div>
             <div>
-              <p className="text-slate-400 text-sm">Tasa de Error</p>
+              <p className="text-slate-400 text-sm">{t('errors.rate')}</p>
               <p className="text-2xl font-bold text-white">{errorRate}%</p>
             </div>
           </div>
@@ -83,7 +84,7 @@ const Errors = () => {
       </div>
 
       <div className="bg-gradient-overlay rounded-2xl p-6 border border-slate-700/50 backdrop-blur-sm">
-        <h4 className="text-lg font-medium text-white mb-4">Últimos Errores</h4>
+        <h4 className="text-lg font-medium text-white mb-4">{t('errors.latest') || 'Últimos Errores'}</h4>
         <div className="space-y-3">
           {errorTypes.map((error) => (
             <motion.div
@@ -109,7 +110,7 @@ const Errors = () => {
                     </span>
                     {error.resolved && (
                       <span className="px-2 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-400">
-                        Resuelto
+                        {t('errors.resolved') || 'Resuelto'}
                       </span>
                     )}
                   </div>
@@ -138,19 +139,19 @@ const Errors = () => {
       </div>
 
       <div className="bg-slate-800/30 rounded-xl p-6">
-        <h4 className="text-lg font-medium text-white mb-4">Estadísticas</h4>
+        <h4 className="text-lg font-medium text-white mb-4">{t('errors.stats')}</h4>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="text-center p-4 bg-slate-700/30 rounded-lg">
             <div className="text-2xl font-bold text-red-400">{errors}</div>
-            <div className="text-slate-400 text-sm">Errores totales</div>
+            <div className="text-slate-400 text-sm">{t('errors.total')}</div>
           </div>
           <div className="text-center p-4 bg-slate-700/30 rounded-lg">
             <div className="text-2xl font-bold text-yellow-400">{errorRate}%</div>
-            <div className="text-slate-400 text-sm">Tasa de error</div>
+            <div className="text-slate-400 text-sm">{t('errors.rate')}</div>
           </div>
           <div className="text-center p-4 bg-slate-700/30 rounded-lg">
             <div className="text-2xl font-bold text-green-400">{successRate}%</div>
-            <div className="text-slate-400 text-sm">Tasa de éxito</div>
+            <div className="text-slate-400 text-sm">{t('errors.success_rate')}</div>
           </div>
         </div>
       </div>

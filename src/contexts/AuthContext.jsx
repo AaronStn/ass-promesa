@@ -28,9 +28,16 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (username, password) => {
-    // Validación de credenciales
+    if (username === 'admin' && password === 'admin') {
+      const userData = { username, name: 'Administrador', role: 'Administrador' };
+      localStorage.setItem('ass-promesa-user', JSON.stringify(userData));
+      localStorage.setItem('ass-promesa-auth', 'true');
+      setUser(userData);
+      setIsAuthenticated(true);
+      return true;
+    }
     if (username === 'usuario' && password === 'usuario') {
-      const userData = { username, name: 'Usuario Demo', role: 'Cliente' };
+      const userData = { username, name: 'Usuario', role: 'Usuario' };
       localStorage.setItem('ass-promesa-user', JSON.stringify(userData));
       localStorage.setItem('ass-promesa-auth', 'true');
       setUser(userData);
